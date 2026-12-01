@@ -30,7 +30,8 @@ insurwp_check( 'поля гражданства нет', ! str_contains( $html, 
 insurwp_check( 'кнопка «Пересчитать»', str_contains( $html, 'data-insurwp-recalc' ) );
 insurwp_check( 'лимит подписан', str_contains( $html, '60 000Лв / 30677.51 €' ) );
 insurwp_check( 'ассеты подключены', in_array( 'script:insurwp', $GLOBALS['insurwp_enqueued'], true ) );
-insurwp_check( 'nonce передан в JS', isset( $GLOBALS['insurwp_localized']['insurwpConfig']['nonce'] ) );
+insurwp_check( 'REST-адрес передан в JS', isset( $GLOBALS['insurwp_localized']['insurwpConfig']['root'] ) );
+insurwp_check( 'nonce в JS не передаётся (страница кэшируется)', ! isset( $GLOBALS['insurwp_localized']['insurwpConfig']['nonce'] ) );
 insurwp_check( 'div-теги сбалансированы', substr_count( $html, '<div' ) === substr_count( $html, '</div>' ) );
 
 preg_match( '/<select[^>]*name="term"[^>]*>(.*?)<\/select>/s', $html, $matches );

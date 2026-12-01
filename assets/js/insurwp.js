@@ -275,10 +275,12 @@
 
 			fetch( config.root, {
 				method: 'POST',
-				credentials: 'same-origin',
+				// Маршрут публичный. Без cookie и без X-WP-Nonce: страница может
+				// отдаваться из кэша со старым nonce, и WordPress тогда отвечает
+				// 403 «Проверка куки не удалась» (rest_cookie_invalid_nonce).
+				credentials: 'omit',
 				headers: {
-					'Content-Type': 'application/json',
-					'X-WP-Nonce': config.nonce || ''
+					'Content-Type': 'application/json'
 				},
 				body: JSON.stringify( payload )
 			} )

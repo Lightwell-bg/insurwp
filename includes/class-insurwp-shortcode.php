@@ -106,13 +106,13 @@ class InsurWP_Shortcode {
 
 		$show_bgn = in_array( strtolower( (string) $atts['show_bgn'] ), array( 'yes', '1', 'true', 'on' ), true );
 
-		// Данные общие для всех экземпляров шорткода: REST-адрес и nonce одинаковые.
+		// Данные общие для всех экземпляров шорткода. Nonce не передаём: маршрут
+		// публичный, а nonce из закэшированной страницы протухает и ломает расчёт.
 		wp_localize_script(
 			'insurwp',
 			'insurwpConfig',
 			array(
 				'root'     => esc_url_raw( rest_url( 'insurwp/v1/quote' ) ),
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
 				'strings'  => array(
 					'calculating' => __( 'Считаем…', 'insurwp' ),
 					'error'       => __( 'Не удалось рассчитать стоимость. Попробуйте ещё раз.', 'insurwp' ),

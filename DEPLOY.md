@@ -5,11 +5,15 @@
 | Часть | Где живёт | Что это |
 |---|---|---|
 | Плагин WordPress | `bginfo.eu`, `wp-content/plugins/insurwp/` | PHP-код: калькулятор, REST API, админка |
-| Telegram Mini App | `miniapp.bginfo.eu`, корень домена | Статическая сборка React (`miniapp/dist/`) |
+| Telegram Mini App | `miniapp.bginfo.eu` → VPS `37.27.13.102`, папка `/opt/insurwp-miniapp/dist` (nginx, сайт `/etc/nginx/sites-available/miniapp.bginfo.eu`) | Статическая сборка React (`miniapp/dist/`) |
 
-Доступ к серверу — **только FTP или файловый менеджер панели хостинга** (cPanel,
-ISPmanager, FASTPANEL и т.п.), SSH нет. Все шаги ниже рассчитаны на это: сборка
-делается локально, на сервер заливаются уже готовые файлы.
+> **Актуально с 2026-12-01.** Мини-апп живёт не на хостинге WordPress, а на VPS
+> `37.27.13.102` (вход по SSH-ключу, пользователь `vlad`). На том же VPS работает
+> чужое приложение VIRA (`/opt/vira`, адрес `vira.centerai.eu`) — его папку не
+> трогать. Обновление мини-аппа — см. раздел 4, вариант «VPS».
+
+Плагин WordPress ставится через админку или FTP/файловый менеджер хостинга
+`bginfo.eu`: сборка делается локально, на сервер заливаются уже готовые файлы.
 
 Если у панели хостинга есть загрузка ZIP с распаковкой на сервере («Upload» +
 «Extract» в файловом менеджере) — используйте её, это сильно быстрее, чем
@@ -157,8 +161,21 @@ Vite даёт файлам в `assets/` новые имена с хэшем пр
    npm run build
    ```
 
-2. В корне `miniapp.bginfo.eu`: удалить `index.html` и папку `assets/`
-   целиком, загрузить новые `index.html` и `assets/` из `miniapp/dist/`.
+2. **Вариант «VPS» (текущий).** В PowerShell из папки `miniapp`:
+
+   ```powershell
+   ssh 37.27.13.102 "rm -rf /opt/insurwp-miniapp/dist.new && mkdir -p /opt/insurwp-miniapp/dist.new"
+   scp -r dist/* 37.27.13.102:/opt/insurwp-miniapp/dist.new/
+   ssh 37.27.13.102 "cd /opt/insurwp-miniapp && rm -rf dist.old && mv dist dist.old && mv dist.new dist && chmod -R a+rX dist"
+   curl.exe -s https://miniapp.bginfo.eu/ | Select-String "<title>"
+   ```
+
+   Последняя команда должна показать `Медицинская страховка в Болгарии и Шенгене`.
+   Перезапускать nginx не нужно.
+
+   Старый вариант (хостинг с файловым менеджером): в корне `miniapp.bginfo.eu`
+   удалить `index.html` и папку `assets/` целиком, загрузить новые `index.html`
+   и `assets/` из `miniapp/dist/`.
 
 3. Кэш: `index.html` браузеры и CDN обычно не кэшируют долго, а файлы в
    `assets/` — с хэшем в имени, поэтому старая версия сайта никогда не

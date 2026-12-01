@@ -3,7 +3,7 @@
  * Plugin Name:       InsurWP — калькулятор медицинской страховки
  * Plugin URI:        https://bginfo.eu/insur/
  * Description:       Шорткод [insurwp_calculator] — расчёт стоимости медицинской страховки для иностранцев в Болгарии и Шенгене. Тарифы хранятся в JSON и редактируются из админ-панели. Кнопка «Заказать» открывает страницу оформления с переданными параметрами расчёта.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            InsurWP
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INSURWP_VERSION', '1.0.0' );
+define( 'INSURWP_VERSION', '1.0.1' );
 define( 'INSURWP_FILE', __FILE__ );
 define( 'INSURWP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'INSURWP_URL', plugin_dir_url( __FILE__ ) );

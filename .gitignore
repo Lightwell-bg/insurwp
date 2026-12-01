@@ -32,3 +32,6 @@ desktop.ini
 *.tmp
 *.bak
 *~
+
+# Локальный учёт расхода токенов (OJC)
+.ojc-usage/
